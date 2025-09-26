@@ -1,0 +1,111 @@
+/* --- Imports: Leaflet CSS --- */
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+/* --- Global & Layout Fixes (Critical for Map Fix 3) --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: #f3f4f6; /* text-gray-100 */
+    background-color: #111827; /* bg-gray-900 */
+    overflow-x: hidden;
+}
+
+#map-container {
+    /* Used in map.html to manage layout */
+    display: flex;
+    height: 100vh;
+}
+
+/* FIX 3: Map Full-Screen Display */
+#map {
+    flex-grow: 1;
+    height: 100%;
+    min-height: 100%;
+    z-index: 10;
+}
+
+/* --- MNC Design Enhancements: Form Elements --- */
+.form-input, .form-select {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: #1f2937; /* bg-gray-800 */
+    border: 1px solid #4b5563; /* border-gray-600 */
+    color: #f3f4f6;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus, .form-select:focus {
+    border-color: #4f46e5; /* indigo-600 */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.5); /* Focus ring */
+    outline: none;
+}
+
+/* --- MNC Design Enhancements: Button Styles --- */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: white;
+    background-color: #4f46e5; /* indigo-600 */
+    transition: background-color 0.15s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca; /* indigo-700 */
+}
+
+/* --- Dashboard Specific Styles (Fix 1: Better dashboard look) --- */
+.dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Removed padding here, now handled by Tailwind on main for better flow */
+}
+.report-card {
+    background-color: #1f2937; /* bg-gray-800 */
+    border-left: 4px solid #4f46e5; /* border-indigo-600 */
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    background-color: #374151;
+}
+
+/* --- Utility Nav/Header for all pages --- */
+.nav {
+    background-color: #1f2937; /* bg-gray-800 */
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50; /* Ensure nav is above map/content */
+}
+.nav a {
+    color: #9ca3af; /* text-gray-400 */
+    text-decoration: none;
+    margin-left: 1.5rem;
+    transition: color 0.15s;
+}
+.nav a:hover {
+    color: #6366f1; /* indigo-500 */
+}
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4f46e5; /* indigo-600 */
+}

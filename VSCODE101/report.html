@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReviveNet | Submit Incident Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="nav fixed top-0 w-full">
+        <div class="nav-brand">ReviveNet</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="map.html">View Map</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-8 pt-20">
+        <div class="w-full max-w-xl bg-gray-800 p-8 rounded-xl shadow-2xl border-t-4 border-red-600">
+            <h2 class="text-3xl font-bold text-center text-red-400 mb-6">Urgent Incident Report Form</h2>
+            <p class="text-center text-gray-400 mb-6">Use this portal to report geo-specific waste accumulation points.</p>
+
+            <form id="report-form" class="space-y-5">
+                
+                <div class="bg-gray-700/50 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-indigo-300 mb-3">Location Data</h3>
+                    <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <label for="latitude" class="block text-sm font-medium text-gray-300">Latitude</label>
+                            <input type="text" id="latitude" readonly class="form-input cursor-not-allowed text-gray-400">
+                        </div>
+                        <div class="flex-1">
+                            <label for="longitude" class="block text-sm font-medium text-gray-300">Longitude</label>
+                            <input type="text" id="longitude" readonly class="form-input cursor-not-allowed text-gray-400">
+                        </div>
+                    </div>
+                    <p id="geolocation-status" class="text-xs text-yellow-500 mt-2 text-center"></p>
+                </div>
+
+                <div>
+                    <label for="wasteType" class="block text-sm font-medium text-gray-300">Waste Type</label>
+                    <select id="wasteType" class="form-select">
+                        <option value="Construction Debris">Construction Debris</option>
+                        <option value="Household Waste">Household Waste</option>
+                        <option value="Hazardous Materials">Hazardous Materials</option>
+                        <option value="General Junk">General Junk</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="description" class="block text-sm font-medium text-gray-300">Detailed Description (e.g., volume, urgency)</label>
+                    <textarea id="description" rows="3" class="form-input" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary mt-6 bg-red-600 hover:bg-red-700">
+                    Submit HIGH PRIORITY Report
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            getGeolocation();
+            document.getElementById('report-form').addEventListener('submit', handleReportSubmit);
+        });
+    </script>
+</body>
+</html>

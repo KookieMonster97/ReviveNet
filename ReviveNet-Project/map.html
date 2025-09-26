@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReviveNet | Incident Map View</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+<body>
+    <header class="nav fixed top-0 w-full z-30">
+        <div class="nav-brand">ReviveNet Map Command</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report New</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <div id="map-container" class="pt-16"> 
+        <div id="map"></div>
+    </div>
+    
+    <script>
+        let map;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            loadReportsAndRenderMarkers();
+        });
+
+        function initMap() {
+            // FIX 3: Map is now full-screen due to style.css and #map-container
+            map = L.map('map').setView([22.351114, 78.667742], 5); // Center on India
+            
+            // Advanced/Minimal Dark Tile Layer for MNC Style
+            L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://stadiamaps.com/">Stadia Maps</a>',
+                minZoom: 2,
+                maxZoom: 18
+            }).addTo(map);
+        }
+
+        /**
+         * FIX 2: Fetches data from simulated source (localStorage) and adds markers.
+         */
+        function loadReportsAndRenderMarkers() {
+            // Simulated API fetch from localStorage
+            let reports = JSON.parse(localStorage.getItem('reviveNetReports')) || [
+                // Fallback default data
+                { id: 101, lat: 28.6139, lng: 77.2090, type: 'Construction Debris', desc: 'Large pile near bridge. High urgency.', date: '2025-09-27' }
+            ];
+
+            let markers = [];
+            reports.forEach(report => {
+                if (report.lat && report.lng) {
+                    const marker = L.circleMarker([report.lat, report.lng], {
+                        radius: 10,
+                        color: '#ef4444', 
+                        fillColor: '#ef4444',
+                        fillOpacity: 0.8
+                    }).addTo(map);
+
+                    marker.bindPopup(`
+                        <div class="font-sans text-gray-900">
+                            <h3 class="font-bold text-lg text-red-600">Incident #${report.id}</h3>
+                            <p class="text-sm"><strong>Type:</strong> ${report.type}</p>
+                            <p class="mt-2 text-sm"><strong>Details:</strong> ${report.desc}</p>
+                            <p class="text-xs text-gray-500 mt-2">Reported: ${report.date}</p>
+                        </div>
+                    `);
+                    markers.push(marker);
+                }
+            });
+
+            // Optional: Fit map bounds to all markers for a better view
+            if (markers.length > 0) {
+                const group = new L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.5));
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReviveNet | Volunteer Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="nav">
+        <div class="nav-brand">ReviveNet</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="home.html">Login</a>
+            <a href="report.html">Report Waste</a>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-8">
+        <div class="w-full max-w-lg bg-gray-800 p-8 rounded-xl shadow-2xl border-t-4 border-indigo-600">
+            <h2 class="text-3xl font-bold text-center text-indigo-400 mb-6">New Volunteer Registration</h2>
+            
+            <form id="register-form" class="space-y-4">
+                <div>
+                    <input type="text" placeholder="Full Name" required class="form-input">
+                </div>
+                <div>
+                    <input type="email" placeholder="Corporate Email" required class="form-input">
+                </div>
+                <div>
+                    <input type="password" placeholder="Set Password" required class="form-input">
+                </div>
+                <div>
+                    <select class="form-select">
+                        <option value="">Select Primary Team Role</option>
+                        <option value="Field Ops">Field Operations</option>
+                        <option value="Logistics">Logistics Support</option>
+                        <option value="Data Entry">Data Entry/Analysis</option>
+                    </select>
+                </div>
+                <div>
+                    <input type="tel" placeholder="Contact Number (Optional)" class="form-input">
+                </div>
+                <button type="submit" class="btn-primary mt-6">
+                    Register and Join Network
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-gray-500 mt-4">
+                By registering, you agree to ReviveNet's Volunteer Agreement.
+            </p>
+        </div>
+    </main>
+</body>
+</html>

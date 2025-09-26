@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ReviveNet | Incident Map View</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <header class="nav fixed top-0 w-full">
+        <div class="nav-brand">ReviveNet Map Command</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report New</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <div id="map-container" class="pt-16"> 
+        <div id="map"></div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        // FIX 2: Ensure the map initialization runs only after the DOM is fully loaded.
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapInstance = initMap();
+            loadReportsAndRenderMarkers(mapInstance); 
+        });
+    </script>
+</body>
+</html>
